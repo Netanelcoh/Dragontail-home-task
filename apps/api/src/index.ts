@@ -1,6 +1,9 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+import fastifyStatic from "@fastify/static";
 import cron from "node-cron";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { db, initSchema } from "./db.js";
 import { config } from "./config.js";
 import { generateForecasts } from "./generator.js";
@@ -10,7 +13,22 @@ initSchema();
 
 
 const app = Fastify({ logger: true });
-await app.register(cors, { origin: true });
+//await app.register(cors, { origin: true });
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// serve the built frontend
+await app.register(fastifyStatic, {
+  root: path.join(__dirname, "../../web/dist"),
+});
+
+// SPA fallback: send index.html for any non-API, non-file route
+// app.setNotFoundHandler((req, reply) => {
+//   if (req.url.startsWith("/api")) {
+//     reply.code(404).send({ error: "Not found" });
+//   } else {
+//     reply.sendFile("index.html");
+//   }
+// });
 
 app.get("/stores", async () => {
   return db.prepare("SELECT id, name, location FROM stores ORDER BY name").all() as Store[];
