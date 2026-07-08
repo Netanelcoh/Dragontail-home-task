@@ -1,0 +1,11 @@
+{
+  "name": "restaurant-forecast",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "build": "pnpm -r build",
+    "seed": "pnpm --filter api seed",
+    "start:api": "pnpm --filter api start"
+  },
+  "packageManager": "pnpm@9.7.0"
+}
