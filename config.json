@@ -1,0 +1,8 @@
+{
+  "forecast": {
+    "cronSchedule": "0 2 * * *",
+    "lookbackDays": 10,
+    "operatingHours": { "start": 9, "end": 22 }
+  },
+  "server": { "port": 3001 }
+}
