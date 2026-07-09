@@ -1,5 +1,6 @@
 import { db, initSchema } from "./db.js";
 import { config } from "./config.js";
+import { addDaysISO } from "./utils/dates.js";
 
 initSchema();
 
@@ -41,9 +42,7 @@ const reset = db.transaction(() => {
     for (const pid of productIds) {
       insSP.run(sid, pid);
       for (let d = 1; d <= days; d++) {
-        const date = new Date();
-        date.setDate(date.getDate() - d);
-        const dateStr = date.toISOString().slice(0, 10);
+        const dateStr = addDaysISO(-d);
         for (let h = start; h <= end; h++) {
           // lunch (12-13) & dinner (18-19) peaks
           const peak = h === 12 || h === 13 || h === 18 || h === 19 ? 25 : 8;

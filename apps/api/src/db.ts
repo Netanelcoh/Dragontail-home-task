@@ -4,10 +4,13 @@ import { dirname, join } from "node:path";
 import { mkdirSync } from "node:fs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataDir = join(__dirname, "../../../data");
-mkdirSync(dataDir, { recursive: true });
 
-export const db = new Database(join(dataDir, "app.sqlite"));
+// DB_PATH env override lets the Docker image point at a mounted volume without
+// editing source; otherwise default to the repo-local data directory.
+const dbPath = process.env.DB_PATH ?? join(__dirname, "../../../data", "app.sqlite");
+mkdirSync(dirname(dbPath), { recursive: true });
+
+export const db = new Database(dbPath);
 db.pragma("journal_mode = WAL");
 
 export function initSchema() {
